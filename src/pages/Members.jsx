@@ -47,6 +47,17 @@ export default function Members({ embedded }) {
       : rows.filter((r) => r.status === 'approved')
   const shown = q ? list.filter((r) => `${r.display_name} ${r.email}`.toLowerCase().includes(q.toLowerCase())) : list
 
+  const nameEditor = (m) => (
+                      <div className="inline-edit">
+                        <input value={editName.display_name} maxLength={40} onChange={(e) => setEditName({ ...editName, display_name: e.target.value })} />
+                        <select value={editName.name_type || 'real'} onChange={(e) => setEditName({ ...editName, name_type: e.target.value })}>
+                          <option value="real">{t('name.real')}</option><option value="ring">{t('name.ring')}</option>
+                        </select>
+                        <button className="btn primary small" disabled={!editName.display_name.trim()} onClick={() => { update(m.id, { display_name: editName.display_name.trim(), name_type: editName.name_type || 'real' }); setEditName(null) }}>{t('common.save')}</button>
+                        <button className="btn ghost small" onClick={() => setEditName(null)}>{t('common.cancel')}</button>
+                      </div>
+  )
+
   return (
     <div className={embedded ? 'stack' : 'page'}>
       <p className="muted small no-margin">{t('members.hint')}</p>
@@ -65,7 +76,12 @@ export default function Members({ embedded }) {
               <div className="member-top">
                 <div className="avatar">{(m.display_name || '?').slice(0, 1)}</div>
                 <div>
-                  <strong>{m.display_name || <span className="muted">{t('members.noName')}</span>}</strong>
+                  {editName?.id === m.id ? nameEditor(m) : (
+                    <span className="name-cell">
+                      <strong>{m.display_name || <span className="muted">{t('members.noName')}</span>}</strong>
+                      <button className="icon-btn" onClick={() => setEditName({ ...m, display_name: m.display_name || '' })} aria-label={t('members.editName')} title={t('members.editName')}><Icon name="edit" size={15} /></button>
+                    </span>
+                  )}
                   <div className="meta">{m.name_type ? t(`name.${m.name_type}`) : '—'} · {m.email}</div>
                   <div className="meta">{t('members.applied', { d: fmtDate(m.created_at, lang) })}</div>
                 </div>
@@ -95,18 +111,12 @@ export default function Members({ embedded }) {
                 <tr key={m.id}>
                   <td>
                     {editName?.id === m.id ? (
-                      <div className="inline-edit">
-                        <input value={editName.display_name} maxLength={40} onChange={(e) => setEditName({ ...editName, display_name: e.target.value })} />
-                        <select value={editName.name_type || 'real'} onChange={(e) => setEditName({ ...editName, name_type: e.target.value })}>
-                          <option value="real">{t('name.real')}</option><option value="ring">{t('name.ring')}</option>
-                        </select>
-                        <button className="btn primary small" onClick={() => { update(m.id, { display_name: editName.display_name.trim(), name_type: editName.name_type }); setEditName(null) }}>{t('common.save')}</button>
-                        <button className="btn ghost small" onClick={() => setEditName(null)}>{t('common.cancel')}</button>
-                      </div>
+                      nameEditor(m)
                     ) : (
-                      <button className="link-btn strong" onClick={() => setEditName(m)}>
-                        {m.display_name} <span className="muted small">({m.name_type ? t(`name.${m.name_type}`) : '—'})</span>
-                      </button>
+                      <span className="name-cell">
+                        <strong>{m.display_name}</strong> <span className="muted small">({m.name_type ? t(`name.${m.name_type}`) : '—'})</span>
+                        <button className="icon-btn" onClick={() => setEditName(m)} aria-label={t('members.editName')} title={t('members.editName')}><Icon name="edit" size={15} /></button>
+                      </span>
                     )}
                   </td>
                   <td className="muted small">{m.email}</td>

@@ -103,7 +103,7 @@ const ko = {
   'members.hint': '본명 또는 링네임이 맞는지 확인하고 승인하세요.', 'members.pending': '승인 대기', 'members.approved': '회원',
   'members.rejected': '거절·정지', 'members.approve': '승인', 'members.reject': '거절', 'members.suspend': '정지',
   'members.noPending': '대기 중인 신청이 없습니다', 'members.empty': '회원이 없습니다', 'members.noName': '(이름 미입력)',
-  'members.applied': '{d} 신청', 'members.checkName': '이름이 본명/링네임이 아니면 거절하세요. 승인 후 이름은 회원 탭에서 고칠 수 있어요.',
+  'members.applied': '{d} 신청', 'members.checkName': '이름이 본명/링네임이 아니면 연필을 눌러 고친 뒤 승인하세요. 승인 후에도 회원 탭에서 고칠 수 있어요.',
   'members.name': '이름', 'members.role': '권한', 'members.track': '출석 대상',
 
   'calsub.title': '내 캘린더에 연결', 'calsub.body': '한 번 연결하면 PWS 일정이 내 구글 캘린더·아이폰 캘린더에 자동으로 나타나고, 일정이 바뀌면 따라서 바뀝니다.',
@@ -162,7 +162,7 @@ const ko = {
   'done.doneTitle': '완료된 훈련', 'done.doneBy': '{name} · {d} 확정', 'done.needLogHint': '훈련 내용을 먼저 기록해야 완료 확정할 수 있습니다.', 'done.markVoters': '투표한 사람 모두 참여로 체크',
 
   'att.noneYet': '아직 출석 기록이 없습니다', 'att.add': '선수 추가 (참여로 체크)', 'att.rest': '미체크 {n}명 보기', 'att.restPast': '기록 없는 선수 {n}명 보기 (불참으로 집계)',
-  'members.byRole': '직급으로 포함', 'members.alsoAthlete': '선수 겸임', 'roles.attendance': '출석 대상 직급', 'roles.attendanceHint': '선수·연습생처럼 훈련 출석을 확인하는 직급. 이 직급의 회원은 모두 출석 명단과 근태 집계에 나옵니다.',
+  'members.byRole': '직급으로 포함', 'members.alsoAthlete': '선수 겸임', 'members.editName': '이름 수정', 'roles.attendance': '출석 대상 직급', 'roles.attendanceHint': '선수·연습생처럼 훈련 출석을 확인하는 직급. 이 직급의 회원은 모두 출석 명단과 근태 집계에 나옵니다.',
 
   'notif.title': '알림', 'notif.empty': '알림이 없습니다', 'notif.readAll': '모두 읽음', 'notif.was': '예정이었던 입국: {d}',
   'notif.dorm_new': '기숙사 사용 예정: {name}', 'notif.dorm_changed': '기숙사 사용 일정 변경: {name}', 'notif.dorm_cancelled': '기숙사 사용 취소: {name}', 'notif.dorm_reminder': '곧 입국 (기숙사 사용): {name}',
@@ -274,7 +274,7 @@ const en = {
   'members.hint': 'Check that each name is a real name or ring name before approving.', 'members.pending': 'Pending', 'members.approved': 'Members',
   'members.rejected': 'Rejected / suspended', 'members.approve': 'Approve', 'members.reject': 'Reject', 'members.suspend': 'Suspend',
   'members.noPending': 'No pending requests', 'members.empty': 'No members', 'members.noName': '(no name yet)',
-  'members.applied': 'Applied {d}', 'members.checkName': 'Reject if this is not a real name or ring name. You can edit names in the Members tab later.',
+  'members.applied': 'Applied {d}', 'members.checkName': 'If this is not a real name or ring name, tap the pencil to fix it before approving. You can also edit names later in the Members tab.',
   'members.name': 'Name', 'members.role': 'Role', 'members.track': 'Attendance',
 
   'calsub.title': 'Connect my calendar', 'calsub.body': 'Connect once and PWS events appear in your Google or iPhone calendar and stay up to date automatically.',
@@ -333,7 +333,7 @@ const en = {
   'done.doneTitle': 'Session completed', 'done.doneBy': 'Confirmed by {name} · {d}', 'done.needLogHint': 'Write the training notes before confirming completion.', 'done.markVoters': 'Mark everyone who voted as present',
 
   'att.noneYet': 'No attendance recorded yet', 'att.add': 'Add a wrestler (mark present)', 'att.rest': 'Show {n} not checked', 'att.restPast': 'Show {n} with no record (counted absent)',
-  'members.byRole': 'Included by role', 'members.alsoAthlete': 'Also a wrestler', 'roles.attendance': 'Attendance role', 'roles.attendanceHint': 'A role whose training attendance is tracked (wrestlers, trainees). Everyone in it appears on rosters and reports.',
+  'members.byRole': 'Included by role', 'members.alsoAthlete': 'Also a wrestler', 'members.editName': 'Edit name', 'roles.attendance': 'Attendance role', 'roles.attendanceHint': 'A role whose training attendance is tracked (wrestlers, trainees). Everyone in it appears on rosters and reports.',
 
   'notif.title': 'Notifications', 'notif.empty': 'No notifications', 'notif.readAll': 'Mark all read', 'notif.was': 'Was arriving: {d}',
   'notif.dorm_new': 'Dorm stay planned: {name}', 'notif.dorm_changed': 'Dorm stay changed: {name}', 'notif.dorm_cancelled': 'Dorm stay cancelled: {name}', 'notif.dorm_reminder': 'Arriving soon (dorm): {name}',
@@ -445,7 +445,7 @@ const ja = {
   'members.hint': '本名またはリングネームか確認してから承認してください。', 'members.pending': '承認待ち', 'members.approved': '会員',
   'members.rejected': '却下・停止', 'members.approve': '承認', 'members.reject': '却下', 'members.suspend': '停止',
   'members.noPending': '承認待ちの申請はありません', 'members.empty': '会員がいません', 'members.noName': '（名前未入力）',
-  'members.applied': '{d} 申請', 'members.checkName': '本名・リングネームでなければ却下してください。承認後の名前は会員タブで修正できます。',
+  'members.applied': '{d} 申請', 'members.checkName': '本名・リングネームでなければ、鉛筆を押して直してから承認してください。承認後も会員タブで修正できます。',
   'members.name': '名前', 'members.role': '権限', 'members.track': '出席対象',
 
   'calsub.title': '自分のカレンダーに連携', 'calsub.body': '一度連携すると、PWS の予定が Google カレンダーや iPhone のカレンダーに自動で表示され、変更も反映されます。',
@@ -504,7 +504,7 @@ const ja = {
   'done.doneTitle': '完了した練習', 'done.doneBy': '{name} · {d} 確定', 'done.needLogHint': '完了を確定する前に、練習内容を記録してください。', 'done.markVoters': '投票した人を全員参加にする',
 
   'att.noneYet': 'まだ出席記録がありません', 'att.add': '選手を追加（参加にする）', 'att.rest': '未チェック {n}人を表示', 'att.restPast': '記録のない選手 {n}人を表示（欠席として集計）',
-  'members.byRole': '役職で対象', 'members.alsoAthlete': '選手兼任', 'roles.attendance': '出席対象の役職', 'roles.attendanceHint': '選手・練習生など、練習の出席を確認する役職。この役職の会員は全員、出席名簿と勤怠集計に表示されます。',
+  'members.byRole': '役職で対象', 'members.alsoAthlete': '選手兼任', 'members.editName': '名前を編集', 'roles.attendance': '出席対象の役職', 'roles.attendanceHint': '選手・練習生など、練習の出席を確認する役職。この役職の会員は全員、出席名簿と勤怠集計に表示されます。',
 
   'notif.title': 'お知らせ', 'notif.empty': 'お知らせはありません', 'notif.readAll': 'すべて既読', 'notif.was': '予定していた入国: {d}',
   'notif.dorm_new': '寮の利用予定: {name}', 'notif.dorm_changed': '寮の利用予定の変更: {name}', 'notif.dorm_cancelled': '寮の利用キャンセル: {name}', 'notif.dorm_reminder': 'まもなく入国（寮利用）: {name}',

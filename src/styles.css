@@ -535,7 +535,8 @@ textarea { resize: vertical; }
 .rate-bar i { display: block; height: 100%; background: var(--green); }
 .rate-bar i.low { background: var(--red); }
 .inline-edit { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.inline-edit input { width: 160px; }
+.inline-edit input { width: 160px; max-width: 100%; }
+.name-cell { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .inline-edit select { width: auto; }
 
 /* ---------- files ---------- */
